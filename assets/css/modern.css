@@ -1,0 +1,401 @@
+/* 
+   Modern Card Shop Design System
+   Color Scheme: Dark, Red (#dc3545), White
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary-red: #dc3545;
+    --primary-red-hover: #bb2d3b;
+    --dark-bg: #0f0f0f;
+    --dark-card: #1a1a1a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --premium-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --premium-glow: 0 0 20px rgba(220, 53, 69, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f8f9fa;
+    color: #1a1a1a;
+}
+
+/* Modern Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.eyebrow-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6c757d;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.metadata-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+}
+
+.glass-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+/* Premium Buttons */
+.modern-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+}
+
+.modern-btn-sm {
+    padding: 0.3rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    height: auto;
+    min-height: 38px;
+}
+
+.modern-btn-primary {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+}
+
+.modern-btn-primary:hover {
+    background: var(--primary-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+    color: white;
+}
+
+.modern-btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-red);
+    color: var(--primary-red);
+}
+
+.modern-btn-outline:hover {
+    background: var(--primary-red);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Badge Variants */
+.modern-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modern-badge-outline {
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #6c757d;
+}
+
+.modern-badge-red {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--primary-red);
+    border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+/* Card Visuals */
+.card-img-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #f1f1f1;
+}
+
+.card-img-modern {
+    transition: var(--transition);
+}
+
+.glass-card:hover .card-img-modern {
+    transform: scale(1.05);
+}
+
+/* Navbar Tuning */
+.navbar-modern {
+    background: rgba(15, 15, 15, 0.95) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Force Dropdown to Open Exactly on Hover (Global) */
+@media all and (min-width: 992px) {
+    .dropdown-hover:hover > .dropdown-menu {
+        display: block !important;
+        margin-top: 0;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-red);
+}
+
+/* Animations */
+@keyframes float {
+	0% { transform: translateY(0px); }
+	50% { transform: translateY(-10px); }
+	100% { transform: translateY(0px); }
+}
+
+.animate-float {
+	animation: float 4s ease-in-out infinite;
+}
+
+/* --- ECOMMERCE LANDING STYLES --- */
+
+.section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+/* Featured Product Card */
+.featured-product-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.featured-product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--premium-shadow);
+}
+
+.featured-product-img {
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.featured-product-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #1a1a1a;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: hidden;
+    height: 2.8rem;
+}
+
+.featured-product-set {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+/* Category Banners */
+.category-banner {
+    height: 300px;
+    border-radius: 2rem;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    padding: 3rem;
+}
+
+.category-banner:hover {
+    transform: scale(1.02);
+}
+
+.category-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.category-banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 80%;
+}
+
+.category-banner-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.category-banner-tag {
+    background: var(--primary-red);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.category-banner-button {
+    background: white;
+    color: black !important;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-top: 1rem;
+    transition: var(--transition);
+}
+
+.category-banner-button:hover {
+    background: #f1f1f1;
+    transform: translateY(-2px);
+}
+
+/* Featured Slider (6x2 Mouse Slide) */
+.featured-slider-container {
+    display: grid;
+    grid-template-rows: repeat(2, auto); /* 2 Rows */
+    grid-auto-flow: column; /* Force horizontal growth */
+    grid-auto-columns: calc(100% / 6 - 1.5rem); /* 6 per view on desktop */
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1rem 0.5rem 2rem;
+    cursor: grab;
+    user-select: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-red) transparent;
+}
+
+.featured-slider-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.featured-slider-container::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 10px;
+}
+
+.featured-slider-container:active {
+    cursor: grabbing;
+}
+
+.featured-slider-item {
+    scroll-snap-align: start;
+}
+
+@media (max-width: 1200px) {
+    .featured-slider-container {
+        grid-auto-columns: calc(100% / 4 - 1rem); /* 4 per view */
+    }
+}
+
+@media (max-width: 768px) {
+    .featured-slider-container {
+        grid-auto-columns: calc(100% / 2 - 0.5rem); /* 2 per view */
+    }
+}
+
+/* Carousel Customization */
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #333;
+    border: 2px solid white;
+    margin: 0 8px;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicators .active {
+    opacity: 1;
+    background-color: var(--primary-red);
+    transform: scale(1.2);
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 5%;
+}
+
+/* Horizontal Scroll for Mobile */
+@media (max-width: 768px) {
+    .featured-row {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+    }
+    .featured-col {
+        flex: 0 0 280px;
+    }
+}
